@@ -17,8 +17,8 @@ The project is also my hands-on preparation for the **Databricks Certified Data 
 ## 🏗️ Architecture
 
 ```
-Fingrid Open Data (CSV, 2023-01 → 2026-11)
-          │  manual upload
+Fingrid REST API (daily scheduled extract) + manual upload
+          │  (API key stored in secrets)
           ▼
 ┌──────────────────────────────────────────────┐
 │ LANDING  electricity.landing.fingrid_raw     │  Unity Catalog Volume
