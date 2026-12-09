@@ -58,7 +58,7 @@ Fingrid REST API (daily scheduled extract) + manual upload
 | Ingestion | Auto Loader (`cloudFiles`), `read_files` |
 | Transformation | PySpark, Spark SQL, window functions |
 | Version control | Databricks Git folders + GitHub |
-| Reporting | Power BI |
+| Reporting | AI/BI Dashboard|
 
 ---
 
