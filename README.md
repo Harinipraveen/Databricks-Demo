@@ -44,7 +44,7 @@ Fingrid Open Data (CSV, 2023-01 → 2026-11)
 └──────────────────────────────────────────────┘
           │
           ▼
-      Power BI report
+      AI/BI Dashboard
 ```
 
 ---
@@ -134,6 +134,16 @@ Daily averages, peak consumption, net import, **wind share of production (%)** a
 **View vs materialized view vs table:** the daily summary is a view because it's cheap to compute from the small hourly table and always up to date. For a dashboard with many users, a **materialized view** would store and incrementally refresh the result instead.
 
 ---
+### Orchestration
+
+##### Electricity_medallion
+
+ Lakeflow Job electricity_medallion chains bronze → silver → gold (DAG), with retries on ingestion and a file-arrival trigger on the landing volume. Uploading a new Fingrid file runs the full pipeline automatically.
+
+##### Fingrid_api_extract
+
+Lakeflow job fingrid_api_extract drops files into the landing volume, and that automatically sets off the medallion job. This is an event-driven, decoupled design: if the API is down, only the extract fails and retries, and manual uploads still work too.
+
 
 ## 🔍 Data quality findings
 
@@ -187,15 +197,15 @@ Databricks-Demo/
 
 ## 🛣️ Roadmap
 
-- [ ] **Orchestration:** Lakeflow Job chaining bronze → silver → gold, with retries and a file-arrival trigger
+- [X] **Orchestration:** Lakeflow Job chaining bronze → silver → gold, with retries and a file-arrival trigger
 - [ ] **Spot prices:** ingest day-ahead prices from the ENTSO-E Transparency Platform API (XML)
-- [ ] **API ingestion:** replace manual downloads with the Fingrid REST API, with keys stored in Databricks secrets
+- [X] **API ingestion:** replace manual downloads with the Fingrid REST API, with keys stored in Databricks secrets
 - [ ] **Declarative pipelines:** rebuild silver/gold as Lakeflow Declarative Pipelines with data-quality expectations
 - [ ] **CI/CD:** Declarative Automation Bundles (`databricks.yml`) with dev/prod targets, deployed via GitHub Actions
 - [ ] **Governance:** grants, row filters and column masks in Unity Catalog
 - [ ] **Optimization:** Liquid Clustering on the silver table
 - [ ] **Validation:** compare calculated net import with Fingrid's measured cross-border flows (dataset 194)
-- [ ] **Power BI report** on the gold layer
+- [ ] **AI/BI Dashboard using Genie** on the gold layer
 
 ---
 
