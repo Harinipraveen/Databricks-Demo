@@ -202,7 +202,7 @@ Databricks-Demo/
 - [X] **API ingestion:** replace manual downloads with the Fingrid REST API, with keys stored in Databricks secrets
 - [ ] **Declarative pipelines:** rebuild silver/gold as Lakeflow Declarative Pipelines with data-quality expectations
 - [ ] **CI/CD:** Declarative Automation Bundles (`databricks.yml`) with dev/prod targets, deployed via GitHub Actions
-- [ ] **Governance:** grants, row filters and column masks in Unity Catalog
+- [X] **Governance:** grants, row filters and column masks in Unity Catalog
 - [ ] **Optimization:** Liquid Clustering on the silver table
 - [ ] **Validation:** compare calculated net import with Fingrid's measured cross-border flows (dataset 194)
 - [ ] **AI/BI Dashboard using Genie** on the gold layer
